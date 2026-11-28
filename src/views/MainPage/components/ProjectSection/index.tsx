@@ -7,7 +7,7 @@ import useLoopCarousel from '@src/hooks/useLoopCarousel';
 import { api } from '@src/lib/api';
 import { PATHS } from '@src/lib/constants/routes';
 import { ProjectCategoryType, ProjectPlatformType } from '@src/lib/types/project';
-import ProjectCard from './ProjectCard';
+import ProjectCard from '../../../../components/common/ProjectCard';
 import * as S from './style';
 
 const PROJECT_COUNT = 5;
