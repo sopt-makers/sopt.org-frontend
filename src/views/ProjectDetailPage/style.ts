@@ -306,6 +306,9 @@ export const TeamPanel = styled(Panel)`
 `;
 
 export const TeamRow = styled(Row)`
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  column-gap: ${spacing.s24};
   ${media.mobile} {
     grid-template-columns: 72px minmax(0, 1fr);
     align-items: start;
@@ -320,10 +323,11 @@ export const Members = styled.dd`
 `;
 
 export const Member = styled.span`
-  padding: ${spacing.s4} ${spacing.s8};
+  padding: ${spacing.s2} ${spacing.s8};
   background: ${colorBg.neutral.ghost};
   border-radius: 4px;
-  ${typography.label3}
+  color: ${colorFg.neutral.bold};
+  ${typography.body2}
 `;
 
 export const Related = styled.section`

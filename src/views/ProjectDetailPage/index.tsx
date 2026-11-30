@@ -7,7 +7,24 @@ import RelatedProjects from './RelatedProjects';
 import StatusBadges from './StatusBadges';
 import * as S from './style';
 
-const isServiceLink = ({ title }: ProjectLinkType) =>
+const MEMBER_ROLE_ORDER = [
+  'Team Leader',
+  'Main PM',
+  'PM',
+  'Team Improvement',
+  'Design',
+  'Web',
+  'iOS',
+  'Android',
+  'Server',
+];
+
+const getRoleOrder = (role: string) => {
+  const order = MEMBER_ROLE_ORDER.indexOf(role);
+  return order === -1 ? MEMBER_ROLE_ORDER.length : order;
+};
+
+const isServiceLink =({ title }: ProjectLinkType) =>
   [LinkType.웹사이트, LinkType['앱 스토어'], LinkType['구글 플레이스토어']].includes(title);
 
 export default function ProjectDetailPage({
@@ -33,7 +50,9 @@ export default function ProjectDetailPage({
   const availableLinks = links.filter(({ url }) => /^https?:\/\//i.test(url));
   const serviceLinks = availableLinks.filter(isServiceLink);
   const channelLinks = availableLinks.filter((link) => !isServiceLink(link));
-  const roles = Array.from(new Set(members.map((member) => member.role)));
+  const roles = Array.from(new Set(members.map((member) => member.role))).sort(
+    (a, b) => getRoleOrder(a) - getRoleOrder(b),
+  );
 
   return (
     <PageLayout>
