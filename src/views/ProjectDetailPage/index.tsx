@@ -35,7 +35,7 @@ export default function ProjectDetailPage({
     isAvailable,
     name,
     logoImage,
-    projectImage,
+    projectImages,
     thumbnailImage,
     summary,
     serviceType,
@@ -54,7 +54,7 @@ export default function ProjectDetailPage({
       type === 'APP' && platformTypes?.length ? `APP (${platformTypes.join(' · ')})` : type,
     )
     .join(' · ');
-  const image = projectImage || thumbnailImage;
+  const images = projectImages.length ? projectImages : [thumbnailImage];
   const availableLinks = links.filter(({ url }) => /^https?:\/\//i.test(url));
   const serviceLinks = availableLinks.filter(isServiceLink);
   const channelLinks = availableLinks.filter((link) => !isServiceLink(link));
@@ -64,7 +64,7 @@ export default function ProjectDetailPage({
 
   return (
     <PageLayout>
-      <SEO projectTitle={name} projectImageURL={image} />
+      <SEO projectTitle={name} projectImageURL={images[0]} />
       <S.Root>
         <S.Content>
           <S.Hero>
@@ -86,7 +86,7 @@ export default function ProjectDetailPage({
 
           <S.Body>
             <S.MainColumn>
-              <ProjectImages images={[image]} name={name} />
+              <ProjectImages images={images} name={name} />
               <S.Intro>
                 <S.Heading>서비스 소개</S.Heading>
                 <S.Description>{detail}</S.Description>

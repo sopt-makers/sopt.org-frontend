@@ -40,7 +40,6 @@ export interface ProjectType {
   isFounding: boolean;
   links: ProjectLinkType[];
   logoImage: string;
-  projectImage?: string;
   thumbnailImage: string;
   members: ProjectMemberType[];
   name: string;
@@ -66,6 +65,7 @@ export interface GetProjectDetailResponse {
       project: Exclude<ProjectCategoryType, ProjectCategoryType.ALL>;
     };
     platformTypes?: string[];
+    projectImages: string[];
   };
 }
 
