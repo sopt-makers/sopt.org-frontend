@@ -41,7 +41,7 @@ export interface ProjectType {
   links: ProjectLinkType[];
   logoImage: string;
   projectImage?: string;
-  thumbnailImage?: string;
+  thumbnailImage: string;
   members: ProjectMemberType[];
   name: string;
   serviceType: string[];
@@ -61,7 +61,12 @@ export interface StaticProjectType {
 }
 
 export interface GetProjectDetailResponse {
-  project: ProjectType;
+  project: ProjectType & {
+    category?: {
+      project: Exclude<ProjectCategoryType, ProjectCategoryType.ALL>;
+    };
+    platformTypes?: string[];
+  };
 }
 
 export type ProjectResponse = {
