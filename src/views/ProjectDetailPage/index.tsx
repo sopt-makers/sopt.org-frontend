@@ -2,6 +2,7 @@ import PageLayout from '@src/components/common/PageLayout';
 import SEO from '@src/components/common/SEO';
 import { projectCategoryLabel } from '@src/lib/constants/project';
 import { GetProjectDetailResponse, LinkType, ProjectLinkType } from '@src/lib/types/project';
+import ProjectImages from './ProjectImages';
 import ProjectLinks from './ProjectLinks';
 import RelatedProjects from './RelatedProjects';
 import StatusBadges from './StatusBadges';
@@ -85,7 +86,7 @@ export default function ProjectDetailPage({
 
           <S.Body>
             <S.MainColumn>
-              <S.Cover>{image && <S.Image src={image} alt={name + ' 프로젝트 이미지'} />}</S.Cover>
+              <ProjectImages images={[image]} name={name} />
               <S.Intro>
                 <S.Heading>서비스 소개</S.Heading>
                 <S.Description>{detail}</S.Description>
@@ -99,15 +100,15 @@ export default function ProjectDetailPage({
                   <S.Panel>
                     <S.Row>
                       <S.Term>기수</S.Term>
-                      <dd>{generation ? generation + '기' : '–'}</dd>
+                      <S.Value>{generation ? generation + '기' : '–'}</S.Value>
                     </S.Row>
                     <S.Row>
                       <S.Term>활동</S.Term>
-                      <dd>{(category && projectCategoryLabel[category.project]) || '–'}</dd>
+                      <S.Value>{(category && projectCategoryLabel[category.project]) || '–'}</S.Value>
                     </S.Row>
                     <S.Row>
                       <S.Term>플랫폼</S.Term>
-                      <dd>{summaryPlatforms || '–'}</dd>
+                      <S.Value>{summaryPlatforms || '–'}</S.Value>
                     </S.Row>
                   </S.Panel>
                 </section>

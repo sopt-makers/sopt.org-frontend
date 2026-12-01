@@ -41,7 +41,7 @@ export interface ProjectType {
   links: ProjectLinkType[];
   logoImage: string;
   projectImage?: string;
-  thumbnailImage?: string;
+  thumbnailImage: string;
   members: ProjectMemberType[];
   name: string;
   serviceType: string[];

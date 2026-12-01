@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { colorBg, colorFg, colorStroke, spacing, typography } from '@sopt-mds/design-tokens';
 import Link from 'next/link';
 import { media } from '@src/lib/styles/breakpoints';
+import { HideScrollbar } from '@src/lib/styles/scrollbar';
 
 const compact = '@media (max-width: 1279px)';
 
@@ -232,11 +233,31 @@ export const Aside = styled.div`
 `;
 
 export const Cover = styled.div`
+  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 690 / 388;
   border-radius: 12px;
   overflow: hidden;
   background: ${colorBg.neutral.ghost};
+  ${media.mobile} {
+    aspect-ratio: 280 / 157;
+  }
+`;
+
+export const Slides = styled(HideScrollbar)`
+  position: relative;
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+`;
+
+export const Slide = styled.img`
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
 `;
 
 export const Facts = styled.div`
@@ -292,6 +313,11 @@ export const Row = styled.div`
 
 export const Term = styled.dt`
   color: #9e9e9e;
+`;
+
+export const Value = styled.dd`
+  color: #e0e0e0;
+  ${typography.title5}
 `;
 
 export const Team = styled.section`
@@ -385,6 +411,35 @@ export const Arrow = styled.button`
   }
   &:hover {
     background: ${colorBg.neutral.ghostHover};
+  }
+`;
+
+export const ImageArrow = styled(Arrow)`
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  &[data-direction='prev'] {
+    left: ${spacing.s16};
+  }
+  &[data-direction='next'] {
+    right: ${spacing.s16};
+  }
+  ${media.mobile} {
+    display: none;
+  }
+`;
+
+export const ImageCounter = styled.span`
+  position: absolute;
+  right: ${spacing.s16};
+  bottom: ${spacing.s16};
+  padding: ${spacing.s4} ${spacing.s10};
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  ${typography.label2}
+  ${media.mobile} {
+    display: none;
   }
 `;
 

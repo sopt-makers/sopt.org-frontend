@@ -10,9 +10,9 @@ import * as S from './style';
 
 const linkDetails = {
   website: { name: 'Website', icon: globe },
-  appStore: { name: 'AppStore', icon: apple },
-  googlePlay: { name: 'PlayStore', icon: play },
-  github: { name: 'Github', icon: github },
+  appStore: { name: 'App Store', icon: apple },
+  googlePlay: { name: 'Google Play', icon: play },
+  github: { name: 'GitHub', icon: github },
   instagram: { name: '인스타그램', icon: instagram },
   media: { name: '발표영상', icon: media },
 };
