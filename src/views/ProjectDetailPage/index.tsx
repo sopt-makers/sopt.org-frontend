@@ -24,7 +24,7 @@ const getRoleOrder = (role: string) => {
   return order === -1 ? MEMBER_ROLE_ORDER.length : order;
 };
 
-const isServiceLink =({ title }: ProjectLinkType) =>
+const isServiceLink = ({ title }: ProjectLinkType) =>
   [LinkType.웹사이트, LinkType['앱 스토어'], LinkType['구글 플레이스토어']].includes(title);
 
 export default function ProjectDetailPage({
@@ -38,6 +38,7 @@ export default function ProjectDetailPage({
     thumbnailImage,
     summary,
     serviceType,
+    platformTypes,
     generation,
     category,
     detail,
@@ -46,6 +47,12 @@ export default function ProjectDetailPage({
   },
 }: GetProjectDetailResponse) {
   const platforms = serviceType.filter(Boolean).join(' ∙ ');
+  const summaryPlatforms = serviceType
+    .filter(Boolean)
+    .map((type) =>
+      type === 'APP' && platformTypes?.length ? `APP (${platformTypes.join(' · ')})` : type,
+    )
+    .join(' · ');
   const image = projectImage || thumbnailImage;
   const availableLinks = links.filter(({ url }) => /^https?:\/\//i.test(url));
   const serviceLinks = availableLinks.filter(isServiceLink);
@@ -100,13 +107,13 @@ export default function ProjectDetailPage({
                     </S.Row>
                     <S.Row>
                       <S.Term>플랫폼</S.Term>
-                      <dd>{platforms || '–'}</dd>
+                      <dd>{summaryPlatforms || '–'}</dd>
                     </S.Row>
                   </S.Panel>
                 </section>
                 {channelLinks.length > 0 && (
                   <section>
-                    <S.Label>프로젝트 링크</S.Label>
+                    <S.Label>프로젝트 채널</S.Label>
                     <ProjectLinks type="channel" links={channelLinks} />
                   </section>
                 )}
