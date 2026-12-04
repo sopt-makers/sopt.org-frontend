@@ -5,6 +5,7 @@ import {
   GetProjectDetailResponse,
   ProjectAPI,
   ProjectCategoryType,
+  ProjectListParams,
   ProjectPlatformType,
   ProjectResponse,
 } from '../../types/project';
@@ -20,14 +21,16 @@ const getProjectDetail = async (projectId: number): Promise<GetProjectDetailResp
   return { project: { ...data, serviceType } };
 };
 
-const getProjectList = async (
-  category: ProjectCategoryType,
-  platform: ProjectPlatformType,
-  pageNo: number,
-): Promise<ProjectResponse> => {
-  const categoryParameter = category === ProjectCategoryType.ALL ? {} : { filter: category };
-  const platformParameter = platform === ProjectPlatformType.ALL ? {} : { platform };
-  const parameter = qs.stringify({ ...categoryParameter, ...platformParameter, pageNo });
+const getProjectList = async ({
+  category = ProjectCategoryType.ALL,
+  platform = ProjectPlatformType.ALL,
+  ...params
+}: ProjectListParams): Promise<ProjectResponse> => {
+  const parameter = qs.stringify({
+    filter: category === ProjectCategoryType.ALL ? undefined : category,
+    platform: platform === ProjectPlatformType.ALL ? undefined : platform,
+    ...params,
+  });
   const { data } = await client.get(`/projects?${parameter}`);
   return data;
 };

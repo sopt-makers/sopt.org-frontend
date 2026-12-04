@@ -11,9 +11,17 @@ interface ProjectCardProps {
   isClone: boolean;
   mainColor: string;
   onSelect: () => void;
+  imageRatio?: number;
 }
 
-function ProjectCard({ project, isFeatured, isClone, mainColor, onSelect }: ProjectCardProps) {
+function ProjectCard({
+  project,
+  isFeatured,
+  isClone,
+  mainColor,
+  onSelect,
+  imageRatio = S.IMAGE_RATIO,
+}: ProjectCardProps) {
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (isFeatured) return;
     e.preventDefault();
@@ -34,7 +42,7 @@ function ProjectCard({ project, isFeatured, isClone, mainColor, onSelect }: Proj
       tabIndex={isClone ? -1 : undefined}
       onClick={handleClick}
     >
-      <S.ImageBox>
+      <S.ImageBox $imageRatio={imageRatio}>
         <S.Image src={project.thumbnailImage ?? project.logoImage} alt="" loading="lazy" />
         {statuses.length > 0 && (
           <S.StatusList>

@@ -3,7 +3,10 @@ import { IconChevronLeft, IconChevronRight } from '@sopt-makers/icons';
 import { colorBg, colorFg, typography } from '@sopt-mds/design-tokens';
 import { media } from '@src/lib/styles/breakpoints';
 import { TABLET_CONTENT_WIDTH, tablet } from '@src/views/MainPage/breakpoints';
-import { FEATURED_CARD_HEIGHT, SLIDE_TRANSITION } from './ProjectCard/style';
+import {
+  FEATURED_CARD_HEIGHT,
+  SLIDE_TRANSITION,
+} from '../../../../components/common/ProjectCard/style';
 
 export const Root = styled.section`
   display: flex;
