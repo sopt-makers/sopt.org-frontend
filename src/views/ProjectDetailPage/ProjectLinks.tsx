@@ -1,5 +1,4 @@
 import apple from '@src/assets/icons/ic_apple.svg';
-import arrow from '@src/assets/icons/ic_arrow_up_right.svg';
 import github from '@src/assets/icons/ic_github_filled.svg';
 import globe from '@src/assets/icons/ic_globe.svg';
 import play from '@src/assets/icons/ic_google_play.svg';
@@ -13,7 +12,7 @@ const linkDetails = {
   appStore: { name: 'App Store', icon: apple },
   googlePlay: { name: 'Google Play', icon: play },
   github: { name: 'GitHub', icon: github },
-  instagram: { name: '인스타그램', icon: instagram },
+  instagram: { name: 'Instagram', icon: instagram },
   media: { name: '발표영상', icon: media },
 };
 
@@ -28,15 +27,17 @@ export default function ProjectLinks({ type, links }: ProjectLinksProps) {
   const isService = type === 'service';
   const List = isService ? S.ServiceLinks : S.ChannelLinks;
   const Link = isService ? S.ServiceLink : S.ChannelLink;
-  const iconSize = isService ? 16 : 40;
+  const iconSize = isService ? 20 : 24;
 
   return (
     <List>
       {links.map(({ title, url }) => (
         <Link key={url} href={url} target="_blank" rel="noopener noreferrer">
           <img src={linkDetails[title]?.icon ?? media} alt="" width={iconSize} height={iconSize} />
-          {linkDetails[title]?.name ?? title}
-          {isService && <S.ExternalArrow src={arrow} width="10" height="10" alt="" />}
+          <S.LinkLabel>
+            {linkDetails[title]?.name ?? title}
+            {isService && <S.ExternalArrow aria-hidden />}
+          </S.LinkLabel>
         </Link>
       ))}
     </List>

@@ -75,7 +75,7 @@ export default function ProjectDetailPage({
                 <div>
                   <S.NameRow>
                     <S.Title>{name}</S.Title>
-                    <S.Platform>{platforms}</S.Platform>
+                    <S.TitlePlatform>{platforms}</S.TitlePlatform>
                   </S.NameRow>
                   <S.Summary>{summary}</S.Summary>
                 </div>

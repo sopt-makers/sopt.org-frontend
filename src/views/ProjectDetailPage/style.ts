@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { IconArrowUpRight } from '@sopt-makers/icons';
 import { colorBg, colorFg, colorStroke, spacing, typography } from '@sopt-mds/design-tokens';
 import Link from 'next/link';
 import { media } from '@src/lib/styles/breakpoints';
@@ -28,22 +29,23 @@ export const Content = styled.div`
 
 export const Hero = styled.header`
   display: grid;
-  gap: 17px;
+  gap: ${spacing.s16};
   padding-left: ${spacing.s4};
   ${compact} {
     padding-left: 0;
-    gap: ${spacing.s16};
   }
 `;
 
 export const TitleRow = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: ${spacing.s24};
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ${spacing.s28};
   ${compact} {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: ${spacing.s24};
+  }
+  ${media.mobile} {
+    gap: ${spacing.s16};
   }
 `;
 
@@ -83,7 +85,7 @@ export const NameRow = styled.div`
 export const Title = styled.h1`
   ${typography.heading1}
   ${media.mobile} {
-    ${typography.heading2}
+    ${typography.heading3}
   }
 `;
 
@@ -93,17 +95,29 @@ export const Platform = styled.span`
   word-spacing: -2px;
 `;
 
+export const TitlePlatform = styled(Platform)`
+  ${media.mobile} {
+    ${typography.body2}
+  }
+`;
+
 export const Summary = styled.p`
   margin-top: ${spacing.s4};
   color: ${colorFg.neutral.subtle};
   ${typography.heading4}
+  ${media.mobile} {
+    ${typography.body2}
+  }
 `;
 
 export const ServiceLinks = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: ${spacing.s12};
+  gap: ${spacing.s16};
+  ${compact} {
+    gap: ${spacing.s12};
+  }
   ${media.mobile} {
     gap: ${spacing.s8};
   }
@@ -113,7 +127,7 @@ export const ChannelLinks = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: ${spacing.s16};
+  gap: ${spacing.s12};
 `;
 
 export const ServiceLink = styled.a`
@@ -121,18 +135,38 @@ export const ServiceLink = styled.a`
   justify-content: center;
   align-items: center;
   gap: ${spacing.s8};
-  height: 40px;
-  padding: ${spacing.s8} ${spacing.s16};
-  border: 1px solid ${colorStroke.neutral.subtle};
+  height: 48px;
+  padding: 0 18px;
+  border: 0.5px solid ${colorStroke.neutral.defaultFocused};
   border-radius: 10px;
-  ${typography.body2}
+  ${typography.label1}
   &:hover, &:focus-visible {
     background: rgba(255, 255, 255, 0.08);
   }
+  ${media.mobile} {
+    height: 32px;
+    padding: 0 ${spacing.s12};
+    border-radius: 6px;
+    ${typography.label3}
+  }
 `;
 
-export const ExternalArrow = styled.img`
-  transform: rotate(-90deg);
+export const LinkLabel = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  ${media.mobile} {
+    gap: 0;
+  }
+`;
+
+export const ExternalArrow = styled(IconArrowUpRight)`
+  width: 20px;
+  height: 20px;
+  ${media.mobile} {
+    width: 16px;
+    height: 16px;
+  }
 `;
 
 export const ChannelLink = styled.a`
@@ -140,15 +174,20 @@ export const ChannelLink = styled.a`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: ${spacing.s14};
-  width: 128px;
-  height: 128px;
+  gap: ${spacing.s8};
+  width: 88px;
+  height: 88px;
+  border: 1px solid ${colorStroke.neutral.subtle};
   border-radius: 16px;
-  background: ${colorBg.neutral.ghost};
+  background: ${colorBg.layer.default};
   color: ${colorFg.neutral.default};
-  ${typography.body2}
+  ${typography.body3}
   &:hover, &:focus-visible {
     background: ${colorBg.neutral.ghostHover};
+  }
+  ${media.mobile} {
+    width: 78px;
+    height: 78px;
   }
 `;
 
@@ -226,7 +265,7 @@ export const MainColumn = styled.div`
 
 export const Aside = styled.div`
   display: grid;
-  gap: 158px;
+  gap: 184px;
   ${compact} {
     display: contents;
   }
@@ -282,16 +321,26 @@ export const Heading = styled.h2`
 `;
 
 export const Description = styled.p`
-  margin-top: 23px;
+  margin-top: ${spacing.s24};
   white-space: pre-wrap;
   color: ${colorFg.neutral.default};
   ${typography.body1}
+  ${media.mobile} {
+    margin-top: ${spacing.s16};
+    ${typography.body2}
+  }
 `;
 
 export const Label = styled.h2`
-  margin-bottom: ${spacing.s10};
-  color: #9e9e9e;
+  margin-bottom: ${spacing.s12};
+  color: ${colorFg.neutral.subtle};
   ${typography.body2}
+  ${compact} {
+    margin-bottom: ${spacing.s10};
+  }
+  ${media.mobile} {
+    ${typography.label4}
+  }
 `;
 
 export const Panel = styled.dl`
@@ -309,15 +358,24 @@ export const Row = styled.div`
   align-items: center;
   column-gap: ${spacing.s40};
   ${typography.body1}
+  ${media.mobile} {
+    ${typography.body2}
+  }
 `;
 
 export const Term = styled.dt`
-  color: #9e9e9e;
+  color: ${colorFg.neutral.default};
+  ${compact} {
+    color: ${colorFg.neutral.subtle};
+  }
 `;
 
 export const Value = styled.dd`
-  color: #e0e0e0;
+  color: ${colorFg.neutral.bold};
   ${typography.title5}
+  ${media.mobile} {
+    ${typography.body2}
+  }
 `;
 
 export const Team = styled.section`
@@ -329,17 +387,15 @@ export const Team = styled.section`
 export const TeamPanel = styled(Panel)`
   padding: ${spacing.s20};
   gap: ${spacing.s12};
+  ${media.mobile} {
+    padding: ${spacing.s16} ${spacing.s20};
+  }
 `;
 
 export const TeamRow = styled(Row)`
   grid-template-columns: 96px minmax(0, 1fr);
   align-items: start;
   column-gap: ${spacing.s24};
-  ${media.mobile} {
-    grid-template-columns: 72px minmax(0, 1fr);
-    align-items: start;
-    column-gap: ${spacing.s16};
-  }
 `;
 
 export const Members = styled.dd`
@@ -354,6 +410,9 @@ export const Member = styled.span`
   border-radius: 4px;
   color: ${colorFg.neutral.bold};
   ${typography.body2}
+  ${media.mobile} {
+    ${typography.body3}
+  }
 `;
 
 export const Related = styled.section`
@@ -435,11 +494,13 @@ export const ImageCounter = styled.span`
   bottom: ${spacing.s16};
   padding: ${spacing.s4} ${spacing.s10};
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #ffffff;
+  background: ${colorBg.dim.default};
+  color: ${colorFg.neutral.bold};
   ${typography.label2}
   ${media.mobile} {
-    display: none;
+    right: ${spacing.s12};
+    bottom: ${spacing.s12};
+    ${typography.label4}
   }
 `;
 
