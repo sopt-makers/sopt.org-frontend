@@ -1,46 +1,19 @@
 import styled from '@emotion/styled';
-import { colors } from '@sopt-makers/colors';
+import { colorBg, colorFg, typography } from '@sopt-mds/design-tokens';
+import Tab from '@src/components/common/Tab';
+import { media } from '@src/lib/styles/breakpoints';
 
-const SectionTitle = styled.div`
-  color: ${colors.gray10};
-  font-size: 28rem;
-  font-weight: 700;
-  line-height: 150%; /* 42px */
-  letter-spacing: -0.56px;
-  margin-bottom: 40px;
-  & > * {
-    font-size: 100%;
-  }
-
-  @media (max-width: 56.1875rem) {
-    font-size: 18rem;
-    font-weight: 700;
-    letter-spacing: -0.36px;
-    margin-bottom: 20px;
-
-    & > span {
-      display: none;
-    }
-  }
-`;
+const DESKTOP_HEADER_HEIGHT = 80;
+const MOBILE_HEADER_HEIGHT = 48;
 
 const Root = styled.div`
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
+  width: 100%;
   min-height: 100vh;
-  margin: 0 auto;
-  width: 100vw;
-  overflow-x: hidden;
-  touch-action: pan-y;
+  padding: 0 40px;
 
-  /* 모바일 뷰 */
-  @media (max-width: 56.1875rem) {
-    align-items: flex-start;
-    padding: 0 50px;
-  }
-
-  @media (max-width: 23.4375rem) {
+  ${media.mobile} {
     padding: 0 20px;
   }
 `;
@@ -48,82 +21,180 @@ const Root = styled.div`
 const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  padding: ${DESKTOP_HEADER_HEIGHT + 99}px 0 157px;
 
-  width: 1112px;
-  padding: 188px 0;
-
-  /* 태블릿 뷰 */
-  @media (max-width: 79.9375rem) and (min-width: 56.25rem) {
-    width: 732px;
+  ${media.tablet} {
+    padding: ${DESKTOP_HEADER_HEIGHT + 80}px 0 120px;
   }
 
-  /* 모바일 뷰 */
-  @media (max-width: 56.1875rem) {
-    width: 100%;
-    padding: 76px 0;
+  ${media.mobile} {
+    padding: ${MOBILE_HEADER_HEIGHT + 40}px 0 80px;
   }
 `;
 
-const Spacing = styled.div`
-  height: 108px;
-  @media (max-width: 56.1875rem) {
-    height: 48px;
-  }
-`;
-
-const FilterWrapper = styled.div`
+const Header = styled.div`
   display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
+  flex-direction: column;
+  gap: 44px;
+  padding-bottom: 44px;
 
-  /* 모바일 뷰 */
-  @media (max-width: 56.1875rem) {
-    gap: 7px;
+  ${media.tablet} {
+    gap: 32px;
+    padding-bottom: 32px;
+  }
+
+  ${media.mobile} {
+    gap: 24px;
+    padding-bottom: 24px;
   }
 `;
 
-const PlaygroundLinkWrapper = styled.div`
-  @media (max-width: 56.1875rem) {
-    display: none;
-  }
-  color: ${colors.gray400};
-  /* Body/2_Medium_16 */
-  font-family: SUIT;
-  font-size: 16rem;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 165%; /* 26.4px */
-  letter-spacing: -0.24px;
-  margin-top: -44px;
-  margin-bottom: 28px;
+const TitleGroup = styled.div`
   display: flex;
-  gap: 4px;
+  flex-direction: column;
+  gap: 12px;
+`;
 
-  & > * {
-    font-size: 100%;
+const Title = styled.h1`
+  color: ${colorFg.neutral.bold};
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 78px;
+  letter-spacing: -0.02em;
+
+  ${media.tablet} {
+    font-size: 48px;
+    line-height: 72px;
+  }
+
+  ${media.mobile} {
+    ${typography.heading1}
   }
 `;
 
-const PlaygroundLink = styled.a`
+const Description = styled.p`
+  color: ${colorFg.neutral.subtle};
+  ${typography.heading3}
+
+  ${media.mobile} {
+    ${typography.heading4}
+  }
+`;
+
+const TabList = styled(Tab.List)`
+  display: flex;
+  gap: 18px;
+  padding-top: 12px;
+
+  ${media.mobile} {
+    gap: 20px;
+    padding-top: 0;
+  }
+`;
+
+const TabItem = styled(Tab.Item)`
   position: relative;
+  display: flex;
+  justify-content: center;
+  width: 180px;
+  padding-bottom: 8px;
+  color: ${colorFg.neutral.ghost};
+  ${typography.heading2}
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease;
+
   &::after {
     content: '';
     position: absolute;
-    width: 100%;
-    height: 1px;
-    background-color: ${colors.gray400};
     left: 0;
-    bottom: 4px;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background-color: ${colorBg.neutral.inverse};
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  &[aria-selected='true'] {
+    color: ${colorFg.neutral.bold};
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:hover:not([aria-selected='true']) {
+    color: ${colorFg.neutral.default};
+  }
+
+  ${media.mobile} {
+    width: auto;
+    ${typography.title4}
+  }
+`;
+
+const ListBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+
+  ${media.tablet} {
+    gap: 32px;
+  }
+
+  ${media.mobile} {
+    gap: 24px;
+  }
+`;
+
+const Toolbar = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const ToolbarRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-left: 4px;
+
+  ${media.mobile} {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-left: 0;
+  }
+`;
+
+const FilterGroup = styled.div`
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+
+  ${media.mobile} {
+    order: -1;
+    gap: 8px;
   }
 `;
 
 const S = {
-  SectionTitle,
   Root,
   ContentWrapper,
-  Spacing,
-  FilterWrapper,
-  PlaygroundLinkWrapper,
-  PlaygroundLink,
+  Header,
+  TitleGroup,
+  Title,
+  Description,
+  TabList,
+  TabItem,
+  ListBody,
+  Toolbar,
+  ToolbarRow,
+  FilterGroup,
 };
 export default S;

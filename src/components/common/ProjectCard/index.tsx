@@ -11,7 +11,6 @@ interface ProjectCardProps {
   isClone: boolean;
   mainColor: string;
   onSelect: () => void;
-  /** 이미지 높이 / 너비 비율 (기본값: 메인 캐러셀 비율 192/324) */
   imageRatio?: number;
 }
 

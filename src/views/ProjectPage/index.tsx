@@ -1,8 +1,10 @@
-import { css } from '@emotion/react';
 import { useRouter } from 'next/router';
-import { Suspense } from 'react';
+import { css } from '@emotion/react';
+import useBrandingColor from '@src/components/Header/useBrandingColor';
 import PageLayout from '@src/components/common/PageLayout';
-import Select from '@src/components/common/Select';
+import Tab from '@src/components/common/Tab';
+import { useGeneration } from '@src/hooks/useGeneration';
+import { DEFAULT_COLOR } from '@src/lib/constants/brandingColor';
 import {
   activeProjectCategoryList,
   activeProjectPlatformList,
@@ -10,28 +12,49 @@ import {
   projectPlatformLabel,
 } from '@src/lib/constants/project';
 import { ProjectCategoryType, ProjectPlatformType } from '@src/lib/types/project';
-import { ProjectList } from '@src/views/ProjectPage/components/project/ProjectList';
-import ProjectListFallback from '@src/views/ProjectPage/components/project/ProjectListFallback';
+import ActivityDescription from './components/ActivityDescription';
+import ProjectCount from './components/ProjectCount';
+import ProjectFilterDropdown from './components/ProjectFilterDropdown';
+import ProjectGrid from './components/ProjectGrid';
+import {
+  ALL_GENERATION,
+  ProjectListFilter,
+  ProjectStatusTab,
+  projectStatusTabLabel,
+  projectStatusTabList,
+  projectStatusTitle,
+} from './constants/projectList';
 import S from './styles';
 
-const INIT_PAGE = 1;
+const getGenerationLabel = (value: string) => (value === ALL_GENERATION ? '전체' : `${value}기`);
+
+const parseEnum = <T extends string>(value: unknown, list: T[], fallback: T): T =>
+  list.includes(value as T) ? (value as T) : fallback;
 
 function Projects() {
   const router = useRouter();
+  const { data: brandingColor } = useBrandingColor();
+  const currentGeneration = useGeneration() ?? 0;
 
-  const selectedCategory = (router.query.category as ProjectCategoryType) ?? ProjectCategoryType.ALL;
-  const selectedPlatform = (router.query.platform as ProjectPlatformType) ?? ProjectPlatformType.ALL;
-  const currentPage = Number(router.query.page ?? INIT_PAGE);
+  const mainColor = `#${brandingColor?.main || DEFAULT_COLOR}`;
 
-  const updateQuery = (updates: Record<string, string | number>) => {
-    router.push({ pathname: router.pathname, query: { ...router.query, ...updates } }, undefined, { shallow: true });
+  const filter: ProjectListFilter = {
+    status: parseEnum(router.query.status, projectStatusTabList, ProjectStatusTab.ALL),
+    category: parseEnum(router.query.category, activeProjectCategoryList, ProjectCategoryType.ALL),
+    platform: parseEnum(router.query.platform, activeProjectPlatformList, ProjectPlatformType.ALL),
+    generation: Number(router.query.generation) || null,
   };
 
-  const setCategory = (category: ProjectCategoryType) => updateQuery({ category, page: INIT_PAGE });
-  const setPlatform = (platform: ProjectPlatformType) => updateQuery({ platform, page: INIT_PAGE });
-  const setPage = (page: number) => {
-    updateQuery({ page });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const generationOptions = [
+    ALL_GENERATION,
+    ...Array.from({ length: currentGeneration }, (_, index) => String(currentGeneration - index)),
+  ];
+
+  const updateQuery = (updates: Record<string, string>) => {
+    router.push({ pathname: router.pathname, query: { ...router.query, ...updates } }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
   };
 
   return (
@@ -43,35 +66,64 @@ function Projects() {
     >
       <S.Root>
         <S.ContentWrapper>
-          <S.SectionTitle>
-            SOPT<span>에서 진행된</span> 프로젝트 둘러보기
-          </S.SectionTitle>
-          <S.FilterWrapper>
-            <Select
-              options={activeProjectCategoryList}
-              labels={projectCategoryLabel}
-              baseLabel="활동"
-              selectedValue={selectedCategory}
-              setSelectedValue={setCategory}
-              baseValue={ProjectCategoryType.ALL}
-            />
-            <Select
-              options={activeProjectPlatformList}
-              labels={projectPlatformLabel}
-              baseLabel="플랫폼"
-              selectedValue={selectedPlatform}
-              setSelectedValue={setPlatform}
-              baseValue={ProjectPlatformType.ALL}
-            />
-          </S.FilterWrapper>
-          <Suspense fallback={<ProjectListFallback />}>
-            <ProjectList
-              selectedCategory={selectedCategory}
-              selectedPlatform={selectedPlatform}
-              currentPage={currentPage}
-              onPageChange={setPage}
-            />
-          </Suspense>
+          <S.Header>
+            <S.TitleGroup>
+              <S.Title>{projectStatusTitle[filter.status]} Projects</S.Title>
+              <S.Description>SOPT에서 진행된 모든 프로젝트 둘러보기</S.Description>
+            </S.TitleGroup>
+            <Tab.Container
+              selectedTab={filter.status}
+              onSelect={(status) => updateQuery({ status })}
+            >
+              <S.TabList aria-label="프로젝트 상태">
+                {projectStatusTabList.map((tab) => (
+                  <S.TabItem key={tab} value={tab}>
+                    {projectStatusTabLabel[tab]}
+                  </S.TabItem>
+                ))}
+              </S.TabList>
+            </Tab.Container>
+          </S.Header>
+
+          <S.ListBody>
+            <S.Toolbar>
+              <S.ToolbarRow>
+                <ProjectCount filter={filter} mainColor={mainColor} />
+                <S.FilterGroup>
+                  <ProjectFilterDropdown
+                    baseLabel="활동"
+                    baseValue={ProjectCategoryType.ALL}
+                    options={activeProjectCategoryList}
+                    getLabel={(category) => projectCategoryLabel[category]}
+                    selectedValue={filter.category}
+                    onSelect={(category) => updateQuery({ category })}
+                    mainColor={mainColor}
+                  />
+                  <ProjectFilterDropdown
+                    baseLabel="기수"
+                    baseValue={ALL_GENERATION}
+                    options={generationOptions}
+                    getLabel={getGenerationLabel}
+                    selectedValue={filter.generation ? String(filter.generation) : ALL_GENERATION}
+                    onSelect={(generation) => updateQuery({ generation })}
+                    mainColor={mainColor}
+                  />
+                  <ProjectFilterDropdown
+                    baseLabel="플랫폼"
+                    baseValue={ProjectPlatformType.ALL}
+                    options={activeProjectPlatformList}
+                    getLabel={(platform) => projectPlatformLabel[platform]}
+                    selectedValue={filter.platform}
+                    onSelect={(platform) => updateQuery({ platform })}
+                    mainColor={mainColor}
+                  />
+                </S.FilterGroup>
+              </S.ToolbarRow>
+              <ActivityDescription category={filter.category} />
+            </S.Toolbar>
+
+            <ProjectGrid filter={filter} mainColor={mainColor} />
+          </S.ListBody>
         </S.ContentWrapper>
       </S.Root>
     </PageLayout>
