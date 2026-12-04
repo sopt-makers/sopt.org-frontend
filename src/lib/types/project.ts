@@ -74,11 +74,17 @@ export type ProjectResponse = {
   totalPage: number;
 };
 
+export interface ProjectListParams {
+  pageNo: number;
+  category?: ProjectCategoryType;
+  platform?: ProjectPlatformType;
+  generation?: number;
+  isAvailable?: boolean;
+  isFounding?: boolean;
+  limit?: number;
+}
+
 export interface ProjectAPI {
   getProjectDetail(projectId: number): Promise<GetProjectDetailResponse>;
-  getProjectList(
-    category: ProjectCategoryType,
-    platform: ProjectPlatformType,
-    pageNo: number,
-  ): Promise<ProjectResponse>;
+  getProjectList(params: ProjectListParams): Promise<ProjectResponse>;
 }

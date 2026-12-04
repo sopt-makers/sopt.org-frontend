@@ -6,7 +6,6 @@ import SectionLabel from '@src/components/common/SectionLabel';
 import useLoopCarousel from '@src/hooks/useLoopCarousel';
 import { api } from '@src/lib/api';
 import { PATHS } from '@src/lib/constants/routes';
-import { ProjectCategoryType, ProjectPlatformType } from '@src/lib/types/project';
 import ProjectCard from '../../../../components/common/ProjectCard';
 import * as S from './style';
 
@@ -23,8 +22,7 @@ const ProjectSection = ({ brandingColor }: ProjectSectionProps) => {
 
   const { data: projects = [] } = useQuery({
     queryKey: ['mainProjects'],
-    queryFn: () =>
-      api.projectAPI.getProjectList(ProjectCategoryType.ALL, ProjectPlatformType.ALL, 1),
+    queryFn: () => api.projectAPI.getProjectList({ pageNo: 1 }),
     select: (res) => res.data.slice(0, PROJECT_COUNT),
   });
 
