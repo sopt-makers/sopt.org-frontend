@@ -23,7 +23,7 @@ export const Trigger = styled(Dropdown.Trigger)`
   justify-content: center;
   gap: 10px;
   height: 42px;
-  padding: 10px 20px;
+  padding: 9px 19px;
   border: 1px solid ${colorStroke.neutral.subtle};
   background-color: ${colorBg.neutral.ghost};
   ${typography.label2}
@@ -44,7 +44,7 @@ export const Trigger = styled(Dropdown.Trigger)`
   }
 
   ${media.mobile} {
-    padding: 10px 12px;
+    padding: 9px 11px;
   }
 `;
 

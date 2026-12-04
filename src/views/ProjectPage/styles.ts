@@ -162,7 +162,11 @@ const ToolbarRow = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-left: 4px;
+  padding-left: 8px;
+
+  ${media.tablet} {
+    padding-left: 4px;
+  }
 
   ${media.mobile} {
     flex-direction: column;
