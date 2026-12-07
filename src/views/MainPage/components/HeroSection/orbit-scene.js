@@ -93,24 +93,44 @@ export function createOrbitScene(canvas, onReady) {
 
   const BG = 0x000000; // 참조 배경은 순수한 검정
 
-  // 렌더러 설정
-  // 픽셀마다 장면·투과 배경·블룸을 거치므로, 렌더 해상도는 창 크기와 DPR이 아니라 면적으로 제한한다.
-  // 원본 프로토타입과 같은 예산(약 1900x1270)이며, 큰 창이나 레티나에서 4~8배 픽셀을 요구하던 것이 버벅임의 원인이었다.
-  const PIXEL_BUDGET = 1.2e6;
+  const MAX_PIXELS = 5.3e6;
+  const MIN_PIXELS = 1.2e6;
   let qualityScale = 1;
-  // 예산 안에서도 프레임이 계속 느린 기기만 추가로 낮춘다.
   let adaptiveScale = 1;
   function renderScale() {
     const dpr = Math.min(devicePixelRatio, 2);
-    const want = innerWidth * innerHeight * dpr * dpr;
-    const fit = want > PIXEL_BUDGET ? dpr * Math.sqrt(PIXEL_BUDGET / want) : dpr;
-    return fit * adaptiveScale * qualityScale;
+    const area = innerWidth * innerHeight;
+    const cap = Math.min(dpr, Math.sqrt(MAX_PIXELS / area));
+    const floor = Math.min(dpr, Math.sqrt(MIN_PIXELS / area));
+    return Math.max(floor, cap * adaptiveScale) * qualityScale;
   }
 
   // 매 프레임 후면 버퍼를 복사하는 비용을 피하려고 preserveDrawingBuffer를 사용하지 않는다.
   let disposed = false;
   let frameId;
   const renderer = new WebGLRenderer({ canvas, antialias: false });
+  let transmissionTarget;
+  const setRenderTarget = renderer.setRenderTarget.bind(renderer);
+  renderer.setRenderTarget = (target, ...args) => {
+    if (
+      target?.samples === 4 &&
+      target.texture.generateMipmaps &&
+      target.texture.minFilter === LinearMipmapLinearFilter
+    ) {
+      transmissionTarget = target;
+      target.samples = 0;
+      const setSize = target.setSize.bind(target);
+      target.setSize = (width, height, depth) =>
+        setSize(Math.max(1, Math.round(width / 2)), Math.max(1, Math.round(height / 2)), depth);
+      target.setSize(target.width, target.height);
+    }
+    return setRenderTarget(target, ...args);
+  };
+  const drawDirect = renderer.renderBufferDirect.bind(renderer);
+  renderer.renderBufferDirect = (camera, scene, geometry, material, object, group) => {
+    if (material.transmission > 0 && renderer.getRenderTarget() === transmissionTarget) return;
+    return drawDirect(camera, scene, geometry, material, object, group);
+  };
   renderer.setPixelRatio(renderScale());
   renderer.setSize(innerWidth, innerHeight);
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -598,7 +618,6 @@ export function createOrbitScene(canvas, onReady) {
   const controller = {
     setScroll: (v) => {
       scrollTarget = Math.max(0, Math.min(1, v));
-      lastScrollAt = performance.now();
     },
     setAmbient: (v) => {
       ambient = v;
@@ -611,7 +630,7 @@ export function createOrbitScene(canvas, onReady) {
         frameId = requestAnimationFrame(tick);
       } else {
         cancelAnimationFrame(frameId);
-        lastFrameAt = frameTime = frameCount = fastWindows = renderElapsed = 0;
+        lastFrameAt = renderElapsed = 0;
       }
     },
     // 0이면 그대로, 1이면 헤드라인이 어두워져 사라진다. 호스트가 본문으로
@@ -660,7 +679,6 @@ export function createOrbitScene(canvas, onReady) {
   // 스크롤 상태
   let scrollTarget = 0;
   let scroll = 0;
-  let lastScrollAt = 0;
 
   function applySize() {
     if (!innerWidth || !innerHeight) return;
@@ -678,42 +696,28 @@ export function createOrbitScene(canvas, onReady) {
   };
   addEventListener('resize', requestResize);
 
-  // 프레임 저하가 지속될 때만 해상도를 낮추고, 여유가 오래 유지되면 천천히 복구한다.
-  let lastFrameAt = 0,
-    frameTime = 0,
-    frameCount = 0,
-    fastWindows = 0,
-    averageFrameMs = 0;
+  let lastFrameAt = 0;
+  let warmupMs = 0;
+  let averageFrameMs = 16.7;
+  let slowMs = 0;
   function adaptResolution(now) {
     const elapsed = now - lastFrameAt;
+    const firstFrame = lastFrameAt === 0;
     lastFrameAt = now;
-    if (ambient || elapsed > 250 || !elapsed) {
-      frameTime = frameCount = fastWindows = 0;
+    if (adaptiveScale < 1) return;
+    if (firstFrame || ambient || qualityScale < 1 || elapsed > 250) {
+      warmupMs = slowMs = 0;
+      averageFrameMs = 16.7;
       return;
     }
-    frameTime += elapsed;
-    frameCount++;
-    if (frameTime < 1500) return;
-    averageFrameMs = frameTime / frameCount;
-    frameTime = frameCount = 0;
-
-    // 스크롤 중 버퍼 재할당으로 끊기지 않도록 이동이 멈춘 뒤에만 조절한다.
-    if (now - lastScrollAt < 250 || Math.abs(scrollTarget - scroll) > 0.001) return;
-    const previousScale = renderScale();
-    if (averageFrameMs > 30) {
-      // 렌더 비용은 해상도 배율의 제곱에 비례하므로 목표 프레임 시간(20ms)에 맞춰 한 번에 낮춘다.
-      const step = Math.max(0.7, Math.sqrt(20 / averageFrameMs));
-      adaptiveScale = Math.max(0.7, adaptiveScale * step);
-      fastWindows = 0;
-    } else if (averageFrameMs < 20) {
-      if (++fastWindows >= 3) {
-        adaptiveScale = Math.min(1, adaptiveScale * 1.05);
-        fastWindows = 0;
-      }
-    } else {
-      fastWindows = 0;
+    warmupMs += elapsed;
+    if (warmupMs < 1500) return;
+    averageFrameMs += (elapsed - averageFrameMs) * 0.1;
+    slowMs = averageFrameMs > 40 ? slowMs + elapsed : 0;
+    if (slowMs > 2000) {
+      adaptiveScale = 0.85;
+      requestResize();
     }
-    if (Math.abs(renderScale() - previousScale) > 0.01) applySize();
   }
 
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -738,7 +742,7 @@ export function createOrbitScene(canvas, onReady) {
     frameId = requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.05);
     if (document.hidden || !innerWidth || !innerHeight) {
-      lastFrameAt = frameTime = frameCount = fastWindows = renderElapsed = 0;
+      lastFrameAt = renderElapsed = 0;
       return;
     }
     if (!reducedMotion.matches) time += dt;

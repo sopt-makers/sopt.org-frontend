@@ -1,5 +1,12 @@
+import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { colors } from '@sopt-mds/design-tokens';
+
+export const pageScrollStyle = css`
+  html {
+    overscroll-behavior-y: none;
+  }
+`;
 
 export const Main = styled.main`
   position: relative;
