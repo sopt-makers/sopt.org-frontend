@@ -1,3 +1,4 @@
+import { Global } from '@emotion/react';
 import { useEffect, useRef } from 'react';
 import PageLayout from '@src/components/common/PageLayout';
 import useRecruitmentSchedule from '@src/hooks/useRecruitmentSchedule';
@@ -45,6 +46,7 @@ function MainPage() {
 
   return (
     <PageLayout>
+      <Global styles={S.pageScrollStyle} />
       {adminData && isRecruiting && (
         <TopBanner
           mainColor={'#' + adminData.brandingColor.main}
