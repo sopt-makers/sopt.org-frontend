@@ -36,6 +36,7 @@ export default function ProjectDetailPage({
     name,
     logoImage,
     projectImage,
+    projectImages,
     thumbnailImage,
     summary,
     serviceType,
@@ -55,6 +56,8 @@ export default function ProjectDetailPage({
     )
     .join(' · ');
   const image = projectImage || thumbnailImage;
+  const validProjectImages = projectImages?.filter(Boolean) ?? [];
+  const images = validProjectImages.length ? validProjectImages : [image];
   const availableLinks = links.filter(({ url }) => /^https?:\/\//i.test(url));
   const serviceLinks = availableLinks.filter(isServiceLink);
   const channelLinks = availableLinks.filter((link) => !isServiceLink(link));
@@ -86,7 +89,7 @@ export default function ProjectDetailPage({
 
           <S.Body>
             <S.MainColumn>
-              <ProjectImages images={[image]} name={name} />
+              <ProjectImages images={images} name={name} />
               <S.Intro>
                 <S.Heading>서비스 소개</S.Heading>
                 <S.Description>{detail}</S.Description>
@@ -104,7 +107,9 @@ export default function ProjectDetailPage({
                     </S.Row>
                     <S.Row>
                       <S.Term>활동</S.Term>
-                      <S.Value>{(category && projectCategoryLabel[category.project]) || '–'}</S.Value>
+                      <S.Value>
+                        {(category && projectCategoryLabel[category.project]) || '–'}
+                      </S.Value>
                     </S.Row>
                     <S.Row>
                       <S.Term>플랫폼</S.Term>

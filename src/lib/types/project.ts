@@ -66,6 +66,7 @@ export interface GetProjectDetailResponse {
       project: Exclude<ProjectCategoryType, ProjectCategoryType.ALL>;
     };
     platformTypes?: string[];
+    projectImages?: string[];
   };
 }
 
