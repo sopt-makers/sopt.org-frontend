@@ -20,7 +20,11 @@ export default function ProjectImages({ images, name }: ProjectImagesProps) {
     <S.Cover>
       <S.Slides ref={track} onScroll={updateCurrentIndex}>
         {images.map((image, index) => (
-          <S.Slide key={image} src={image} alt={`${name} 프로젝트 이미지 ${index + 1}`} />
+          <S.Slide
+            key={`${index}-${image}`}
+            src={image}
+            alt={`${name} 프로젝트 이미지 ${index + 1}`}
+          />
         ))}
       </S.Slides>
       {hasMultipleImages && (
