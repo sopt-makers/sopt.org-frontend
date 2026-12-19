@@ -26,6 +26,13 @@ export const projectStatusTitle: Record<ProjectStatusTab, string> = {
   [ProjectStatusTab.OPERATING]: 'Live',
 };
 
+export const projectStatusDescription: Record<ProjectStatusTab, string> = {
+  [ProjectStatusTab.ALL]: 'SOPT에서 진행된 모든 프로젝트 둘러보기',
+  [ProjectStatusTab.FOUNDING]: 'SOPT에서 시작해 창업으로 이어진 프로젝트 둘러보기',
+  [ProjectStatusTab.OPERATING]: '지금 바로 이용할 수 있는 SOPT 프로젝트 둘러보기',
+};
+
+export const FIRST_PROJECT_GENERATION = 26;
 export const ALL_GENERATION = 'ALL';
 
 export interface ProjectListFilter {

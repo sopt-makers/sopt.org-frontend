@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { colorBg, colorFg, typography } from '@sopt-mds/design-tokens';
+import { colorBg, colorFg, spacing, typography } from '@sopt-mds/design-tokens';
 import Tab from '@src/components/common/Tab';
 import { media } from '@src/lib/styles/breakpoints';
 
@@ -155,6 +155,10 @@ const Toolbar = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  ${media.mobile} {
+    align-items: flex-start;
+  }
 `;
 
 const ToolbarRow = styled.div`
@@ -169,10 +173,7 @@ const ToolbarRow = styled.div`
   }
 
   ${media.mobile} {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding-left: 0;
+    display: contents;
   }
 `;
 
@@ -183,7 +184,8 @@ const FilterGroup = styled.div`
 
   ${media.mobile} {
     order: -1;
-    gap: 8px;
+    width: 100%;
+    gap: ${spacing.s8};
   }
 `;
 
