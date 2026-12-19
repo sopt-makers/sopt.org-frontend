@@ -89,7 +89,7 @@ export default function ProjectDetailPage({
 
           <S.Body>
             <S.MainColumn>
-              <ProjectImages images={images} name={name} />
+              <ProjectImages key={id} images={images} name={name} />
               <S.Intro>
                 <S.Heading>서비스 소개</S.Heading>
                 <S.Description>{detail}</S.Description>
