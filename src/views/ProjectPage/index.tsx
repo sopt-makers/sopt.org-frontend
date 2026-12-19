@@ -21,6 +21,7 @@ import {
   FIRST_PROJECT_GENERATION,
   ProjectListFilter,
   ProjectStatusTab,
+  projectStatusDescription,
   projectStatusTabLabel,
   projectStatusTabList,
   projectStatusTitle,
@@ -73,7 +74,7 @@ function Projects() {
           <S.Header>
             <S.TitleGroup>
               <S.Title>{projectStatusTitle[filter.status]} Projects</S.Title>
-              <S.Description>SOPT에서 진행된 모든 프로젝트 둘러보기</S.Description>
+              <S.Description>{projectStatusDescription[filter.status]}</S.Description>
             </S.TitleGroup>
             <Tab.Container
               selectedTab={filter.status}
