@@ -1,80 +1,91 @@
 import styled from '@emotion/styled';
-import { colorBg, colorFg, colorStroke, typography } from '@sopt-mds/design-tokens';
-import { ReactComponent as IcChevronDown } from '@src/assets/icons/ic_chevron_down_14.svg';
-import Dropdown from '@src/components/common/Dropdown';
+import { IconChevronDown } from '@sopt-makers/icons';
+import { SelectV2 } from '@sopt-makers/ui';
+import { colorBg, colorFg, colorStroke, radius, spacing, typography } from '@sopt-mds/design-tokens';
 import { media } from '@src/lib/styles/breakpoints';
 
-export const Container = styled(Dropdown.Container)`
-  position: relative;
+const PLATFORM_WIDTH = 106;
+const MENU_WIDTH = 160;
+export const MENU_OFFSET = parseFloat(spacing.s10);
+const MOBILE_FILTER_WIDTH = `calc((100vw - 2 * ${spacing.s20} - 2 * ${spacing.s8}) / 3)`;
+
+export const Container = styled.div`
+  display: flex;
+
+  ${media.mobile} {
+    flex: 1;
+  }
 `;
 
-export const ChevronIcon = styled(IcChevronDown)`
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
+export const Chevron = styled(IconChevronDown)`
+  width: 20px;
+  height: 20px;
+  transition: transform 150ms ease;
 `;
 
-export const Label = styled.span<{ $color?: string }>`
-  color: ${({ $color }) => $color ?? colorFg.neutral.default};
-`;
-
-export const Trigger = styled(Dropdown.Trigger)`
+export const TriggerContent = styled.span<{ $alignEnd: boolean }>`
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 42px;
-  padding: 9px 19px;
-  border: 1px solid ${colorStroke.neutral.subtle};
-  background-color: ${colorBg.neutral.ghost};
-  ${typography.label2}
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  justify-content: space-between;
+  width: ${({ $alignEnd }) => ($alignEnd ? PLATFORM_WIDTH : 100)}px;
+  height: 46px;
+  padding: ${spacing.s12} ${spacing.s16};
+  border-radius: ${radius.r10};
+  background: ${colorBg.neutral.ghost};
+  color: ${colorFg.neutral.bold};
 
-  &:hover {
-    background-color: ${colorBg.layer.defaultHover};
-  }
+  &[data-open='true'] {
+    box-shadow: 0 0 0 1px ${colorStroke.neutral.defaultFocused};
 
-  &[data-filtered='true'] {
-    border-color: ${colorStroke.neutral.default};
-  }
-
-  &[data-open='true'] ${ChevronIcon} {
-    transform: rotate(180deg);
+    ${Chevron} {
+      transform: rotate(180deg);
+    }
   }
 
   ${media.mobile} {
-    padding: 9px 11px;
+    width: ${MOBILE_FILTER_WIDTH};
+    padding: ${spacing.s12} ${spacing.s10} ${spacing.s12} ${spacing.s12};
   }
 `;
 
-export const Menu = styled(Dropdown.Menu)`
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  z-index: 10;
-  min-width: 100%;
-  max-height: 320px;
-  overflow-y: auto;
-  padding: 6px 0;
-  border: 1px solid ${colorStroke.neutral.subtle};
-  background-color: ${colorBg.neutral.ghost};
-`;
-
-export const Item = styled(Dropdown.Item)`
-  padding: 10px 20px;
-  color: ${colorFg.neutral.subtle};
-  ${typography.label2}
+export const Label = styled.span`
   white-space: nowrap;
-  cursor: pointer;
-  outline: none;
+  ${typography.label2}
 
-  &:hover,
-  &:focus-visible {
-    background-color: ${colorBg.neutral.ghostHover};
+  &[data-filtered='false'] {
+    color: ${colorFg.neutral.subtle};
   }
+`;
 
-  &[aria-selected='true'] {
+export const Options = styled.ul`
+  display: grid;
+  gap: ${spacing.s6};
+`;
+
+export const Menu = styled(SelectV2.Menu)<{ $alignEnd: boolean }>`
+  && {
+    width: ${MENU_WIDTH}px;
+    z-index: 101;
+    margin-left: ${({ $alignEnd }) => ($alignEnd ? PLATFORM_WIDTH - MENU_WIDTH : 0)}px;
+    background: ${colorBg.neutral.ghost};
+    animation-duration: 150ms;
+    transition: none;
+
+    ${media.mobile} {
+      margin-left: ${({ $alignEnd }) =>
+        $alignEnd ? `calc(${MOBILE_FILTER_WIDTH} - ${MENU_WIDTH}px)` : 0};
+    }
+  }
+`;
+
+export const Item = styled(SelectV2.MenuItem)`
+  && {
+    padding: ${spacing.s10} ${spacing.s12};
     color: ${colorFg.neutral.bold};
+    ${typography.label2}
+
+    &:focus-visible {
+      background: ${colorBg.neutral.ghostHover};
+    }
   }
 `;

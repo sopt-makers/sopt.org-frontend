@@ -102,7 +102,6 @@ function Projects() {
                     getLabel={(category) => projectCategoryLabel[category]}
                     selectedValue={filter.category}
                     onSelect={(category) => updateQuery({ category })}
-                    mainColor={mainColor}
                   />
                   <ProjectFilterDropdown
                     baseLabel="기수"
@@ -111,16 +110,15 @@ function Projects() {
                     getLabel={getGenerationLabel}
                     selectedValue={filter.generation ? String(filter.generation) : ALL_GENERATION}
                     onSelect={(generation) => updateQuery({ generation })}
-                    mainColor={mainColor}
                   />
                   <ProjectFilterDropdown
                     baseLabel="플랫폼"
+                    alignEnd
                     baseValue={ProjectPlatformType.ALL}
                     options={activeProjectPlatformList}
                     getLabel={(platform) => projectPlatformLabel[platform]}
                     selectedValue={filter.platform}
                     onSelect={(platform) => updateQuery({ platform })}
-                    mainColor={mainColor}
                   />
                 </S.FilterGroup>
               </S.ToolbarRow>
