@@ -465,6 +465,7 @@ export const Arrow = styled.button`
   place-items: center;
   width: 40px;
   height: 40px;
+  padding: 5px ${spacing.s4} 5px ${spacing.s6};
   border-radius: 50%;
   color: ${colorFg.neutral.bold};
   background: ${colorBg.neutral.ghost};
