@@ -266,6 +266,9 @@ export const MainColumn = styled.div`
 export const Aside = styled.div`
   display: grid;
   gap: 184px;
+  &[data-has-channel='false'] {
+    gap: 338px;
+  }
   ${compact} {
     display: contents;
   }
