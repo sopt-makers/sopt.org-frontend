@@ -37,8 +37,8 @@ export const projectCategoryDescription: Record<ProjectCategoryType, string> = {
 
 export const activeProjectPlatformList: ProjectPlatformType[] = [
   ProjectPlatformType.ALL,
-  ProjectPlatformType.APP,
   ProjectPlatformType.WEB,
+  ProjectPlatformType.APP,
 ];
 
 export const projectPlatformLabel: Record<ProjectPlatformType, string> = {
