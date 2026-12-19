@@ -26,6 +26,7 @@ export const projectStatusTitle: Record<ProjectStatusTab, string> = {
   [ProjectStatusTab.OPERATING]: 'Live',
 };
 
+export const FIRST_PROJECT_GENERATION = 26;
 export const ALL_GENERATION = 'ALL';
 
 export interface ProjectListFilter {

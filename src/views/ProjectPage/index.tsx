@@ -18,6 +18,7 @@ import ProjectFilterDropdown from './components/ProjectFilterDropdown';
 import ProjectGrid from './components/ProjectGrid';
 import {
   ALL_GENERATION,
+  FIRST_PROJECT_GENERATION,
   ProjectListFilter,
   ProjectStatusTab,
   projectStatusTabLabel,
@@ -38,16 +39,19 @@ function Projects() {
 
   const mainColor = `#${brandingColor?.main || DEFAULT_COLOR}`;
 
+  const generation = Number(router.query.generation);
   const filter: ProjectListFilter = {
     status: parseEnum(router.query.status, projectStatusTabList, ProjectStatusTab.ALL),
     category: parseEnum(router.query.category, activeProjectCategoryList, ProjectCategoryType.ALL),
     platform: parseEnum(router.query.platform, activeProjectPlatformList, ProjectPlatformType.ALL),
-    generation: Number(router.query.generation) || null,
+    generation: generation >= FIRST_PROJECT_GENERATION ? generation : null,
   };
 
   const generationOptions = [
     ALL_GENERATION,
-    ...Array.from({ length: currentGeneration }, (_, index) => String(currentGeneration - index)),
+    ...Array.from({ length: currentGeneration - FIRST_PROJECT_GENERATION + 1 }, (_, index) =>
+      String(currentGeneration - index),
+    ),
   ];
 
   const updateQuery = (updates: Record<string, string>) => {
