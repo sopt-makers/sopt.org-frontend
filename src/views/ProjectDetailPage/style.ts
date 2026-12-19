@@ -137,11 +137,11 @@ export const ServiceLink = styled.a`
   gap: ${spacing.s8};
   height: 48px;
   padding: 0 18px;
-  border: 0.5px solid ${colorStroke.neutral.defaultFocused};
+  border: 0.5px solid ${colorStroke.neutral.default};
   border-radius: 10px;
   ${typography.label1}
   &:hover, &:focus-visible {
-    background: rgba(255, 255, 255, 0.08);
+    background: ${colorBg.neutral.ghost};
   }
   ${media.mobile} {
     height: 32px;
@@ -266,6 +266,9 @@ export const MainColumn = styled.div`
 export const Aside = styled.div`
   display: grid;
   gap: 184px;
+  &[data-has-channel='false'] {
+    gap: 338px;
+  }
   ${compact} {
     display: contents;
   }
@@ -288,6 +291,7 @@ export const Slides = styled(HideScrollbar)`
   display: flex;
   height: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: none;
   scroll-snap-type: x mandatory;
 `;
 
@@ -461,6 +465,7 @@ export const Arrow = styled.button`
   place-items: center;
   width: 40px;
   height: 40px;
+  padding: 5px ${spacing.s4} 5px ${spacing.s6};
   border-radius: 50%;
   color: ${colorFg.neutral.bold};
   background: ${colorBg.neutral.ghost};
@@ -468,7 +473,11 @@ export const Arrow = styled.button`
   &:focus-visible {
     outline: 2px solid currentColor;
   }
-  &:hover {
+  &:disabled {
+    color: ${colorFg.neutral.defaultDisabled};
+    cursor: default;
+  }
+  &:enabled:hover {
     background: ${colorBg.neutral.ghostHover};
   }
 `;

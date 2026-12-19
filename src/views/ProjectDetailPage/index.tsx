@@ -61,6 +61,7 @@ export default function ProjectDetailPage({
   const availableLinks = links.filter(({ url }) => /^https?:\/\//i.test(url));
   const serviceLinks = availableLinks.filter(isServiceLink);
   const channelLinks = availableLinks.filter((link) => !isServiceLink(link));
+  const hasChannel = channelLinks.length > 0;
   const roles = Array.from(new Set(members.map((member) => member.role))).sort(
     (a, b) => getRoleOrder(a) - getRoleOrder(b),
   );
@@ -89,14 +90,14 @@ export default function ProjectDetailPage({
 
           <S.Body>
             <S.MainColumn>
-              <ProjectImages images={images} name={name} />
+              <ProjectImages key={id} images={images} name={name} />
               <S.Intro>
                 <S.Heading>서비스 소개</S.Heading>
                 <S.Description>{detail}</S.Description>
               </S.Intro>
             </S.MainColumn>
 
-            <S.Aside>
+            <S.Aside data-has-channel={hasChannel}>
               <S.Facts>
                 <section>
                   <S.Label>프로젝트 요약</S.Label>
@@ -117,7 +118,7 @@ export default function ProjectDetailPage({
                     </S.Row>
                   </S.Panel>
                 </section>
-                {channelLinks.length > 0 && (
+                {hasChannel && (
                   <section>
                     <S.Label>프로젝트 채널</S.Label>
                     <ProjectLinks type="channel" links={channelLinks} />
