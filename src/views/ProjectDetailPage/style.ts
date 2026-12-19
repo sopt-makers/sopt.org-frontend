@@ -288,6 +288,7 @@ export const Slides = styled(HideScrollbar)`
   display: flex;
   height: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: none;
   scroll-snap-type: x mandatory;
 `;
 
@@ -468,7 +469,11 @@ export const Arrow = styled.button`
   &:focus-visible {
     outline: 2px solid currentColor;
   }
-  &:hover {
+  &:disabled {
+    color: ${colorFg.neutral.defaultDisabled};
+    cursor: default;
+  }
+  &:enabled:hover {
     background: ${colorBg.neutral.ghostHover};
   }
 `;

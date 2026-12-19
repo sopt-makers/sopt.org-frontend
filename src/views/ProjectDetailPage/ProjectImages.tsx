@@ -1,7 +1,6 @@
 import { IconChevronLeft, IconChevronRight } from '@sopt-makers/icons';
 import { UIEvent, useRef, useState } from 'react';
 import * as S from './style';
-import scrollDetailCarousel from './utils/scrollDetailCarousel';
 
 interface ProjectImagesProps {
   images: string[];
@@ -16,6 +15,12 @@ export default function ProjectImages({ images, name }: ProjectImagesProps) {
   const updateCurrentIndex = ({ currentTarget }: UIEvent<HTMLDivElement>) =>
     setCurrentIndex(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth));
 
+  const scrollToImage = (index: number) => {
+    const slides = track.current;
+    if (!slides) return;
+    slides.scrollTo({ left: index * slides.clientWidth, behavior: 'smooth' });
+  };
+
   return (
     <S.Cover>
       <S.Slides ref={track} onScroll={updateCurrentIndex}>
@@ -29,19 +34,22 @@ export default function ProjectImages({ images, name }: ProjectImagesProps) {
       </S.Slides>
       {hasMultipleImages && (
         <>
-          <S.ImageArrow
-            type="button"
-            aria-label="이전 이미지"
-            data-direction="prev"
-            onClick={() => scrollDetailCarousel(track.current, -1)}
-          >
-            <IconChevronLeft css={{ width: 30, height: 30 }} />
-          </S.ImageArrow>
+          {currentIndex > 0 && (
+            <S.ImageArrow
+              type="button"
+              aria-label="이전 이미지"
+              data-direction="prev"
+              onClick={() => scrollToImage(currentIndex - 1)}
+            >
+              <IconChevronLeft css={{ width: 30, height: 30 }} />
+            </S.ImageArrow>
+          )}
           <S.ImageArrow
             type="button"
             aria-label="다음 이미지"
             data-direction="next"
-            onClick={() => scrollDetailCarousel(track.current, 1)}
+            disabled={currentIndex === images.length - 1}
+            onClick={() => scrollToImage(currentIndex + 1)}
           >
             <IconChevronRight css={{ width: 30, height: 30 }} />
           </S.ImageArrow>
