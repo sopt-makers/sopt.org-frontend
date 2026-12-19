@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { colorBg, colorFg, typography } from '@sopt-mds/design-tokens';
+import { colorBg, colorFg, spacing, typography } from '@sopt-mds/design-tokens';
 import { media } from '@src/lib/styles/breakpoints';
 
 export const Box = styled.div`
@@ -9,7 +9,8 @@ export const Box = styled.div`
   background-color: ${colorBg.layer.default};
 
   ${media.mobile} {
-    padding: 16px;
+    order: -1;
+    padding: ${spacing.s16} ${spacing.s20};
   }
 `;
 
