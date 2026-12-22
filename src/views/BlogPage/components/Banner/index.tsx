@@ -1,12 +1,12 @@
 import Image from 'next/image';
-import reviewBanner from '@src/assets/images/img_review_banner.png';
+import reviewBanner from '@src/assets/images/img_review_banner.webp';
 import reviewBannerMobile from '@src/assets/images/img_review_banner_mobile.png';
-import reviewBannerDesktopTablet from '@src/assets/images/img_review_banner_responsive.png';
+import reviewBannerDesktopTablet from '@src/assets/images/img_review_banner_responsive.webp';
 import reviewBannerTablet from '@src/assets/images/img_review_banner_tablet.png';
-import storyBanner from '@src/assets/images/img_story_banner.png';
+import storyBanner from '@src/assets/images/img_story_banner.webp';
 import storyBannerMobile from '@src/assets/images/img_story_banner_mobile.png';
-import storyBannerDesktopTablet from '@src/assets/images/img_story_banner_responsive.png';
-import storyBannerTablet from '@src/assets/images/img_story_banner_tablet.png';
+import storyBannerDesktopTablet from '@src/assets/images/img_story_banner_responsive.webp';
+import storyBannerTablet from '@src/assets/images/img_story_banner_tablet.webp';
 import { useIsDesktop, useIsTablet } from '@src/hooks/useDevice';
 import { useIsMobile } from '@src/hooks/useDevice';
 import { BlogTabType } from '@src/views/BlogPage/components/BlogTab/types';
