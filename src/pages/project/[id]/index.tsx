@@ -1,14 +1,14 @@
-import { NextPageContext } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ReactComponent as IToggle } from '@src/assets/images/toggle.svg';
 import PageLayout from '@src/components/common/PageLayout';
 import SEO from '@src/components/common/SEO';
-import { api } from '@src/lib/api';
-import { GetProjectDetailResponse, ProjectLinkType } from '@src/lib/types/project';
+import { ProjectLinkType } from '@src/lib/types/project';
 import { dateFormat } from '@src/lib/utils/dateFormat';
 import { getLinkNameAndSrcWithType } from '@src/lib/utils/getLinkNameAndSrcWithType';
+import { Page404, Page500 } from '@src/views/ErrorPage';
+import useGetProjectDetail from '@src/views/ProjectDetailPage/hooks/useGetProjectDetail';
 import * as S from '@src/views/ProjectDetailPage/style';
 import { TeamMembersType } from '@src/views/ProjectDetailPage/types';
 
@@ -20,9 +20,13 @@ const projectOverviewTitle = [
   '프로젝트 링크',
 ];
 
-function ProjectDetailPage({ project }: GetProjectDetailResponse) {
+function ProjectDetailPage() {
+  const { project, isError, isNotFound } = useGetProjectDetail();
   const [isOverviewOpened, setIsOverviewOpened] = useState(true);
   const [isTeamMemberOpened, setIsTeamMemberOpened] = useState(false);
+
+  if (isNotFound) return <Page404 />;
+  if (isError) return <Page500 />;
   if (!project) return;
 
   const {
@@ -161,11 +165,3 @@ function ProjectDetailPage({ project }: GetProjectDetailResponse) {
 }
 
 export default ProjectDetailPage;
-
-export const getServerSideProps = async ({ query }: NextPageContext) => {
-  const id = query.id as string;
-  const { project } = await api.projectAPI.getProjectDetail(+id);
-  return {
-    props: { project },
-  };
-};
