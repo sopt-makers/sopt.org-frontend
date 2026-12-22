@@ -1,2 +1,6 @@
+# 앱에서 사용하는 이전 주소를 블로그로 이동합니다.
+/review /blog 307
+/sopticle /blog 307
+
 # 정적 배포에서 모든 프로젝트 상세 주소를 하나의 HTML로 연결합니다.
 /project/:id /project/[id] 200

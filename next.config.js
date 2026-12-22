@@ -44,11 +44,27 @@ const nextConfig = {
 
     return config;
   },
+  async redirects() {
+    return [
+      {
+        source: '/review',
+        destination: '/blog',
+        permanent: false,
+      },
+      {
+        source: '/sopticle',
+        destination: '/blog',
+        permanent: false,
+      },
+    ];
+  },
 };
 
 if (isCloudflarePages) {
   nextConfig.output = 'export';
   nextConfig.images.unoptimized = true;
+  // 정적 배포에서는 redirects()를 쓸 수 없어 public/_redirects에서 처리합니다.
+  delete nextConfig.redirects;
 }
 
 module.exports = nextConfig;
