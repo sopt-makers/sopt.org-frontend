@@ -1,8 +1,8 @@
-import { default as Img앱잼 } from '@src/assets/images/img_appjam.png';
-import { default as ImgIntroCard1 } from '@src/assets/images/img_intro_card1.png';
-import { default as ImgIntroCard2 } from '@src/assets/images/img_intro_card2.png';
-import { default as ImgIntroCard3 } from '@src/assets/images/img_intro_card3.png';
-import { default as Img합동세미나 } from '@src/assets/images/img_join_seminar.png';
+import { default as Img앱잼 } from '@src/assets/images/img_appjam.webp';
+import { default as ImgIntroCard1 } from '@src/assets/images/img_intro_card1.webp';
+import { default as ImgIntroCard2 } from '@src/assets/images/img_intro_card2.webp';
+import { default as ImgIntroCard3 } from '@src/assets/images/img_intro_card3.webp';
+import { default as Img합동세미나 } from '@src/assets/images/img_join_seminar.webp';
 import { default as ImgMakersCardBigPc } from '@src/assets/images/img_main_makers_card_big_pc.png';
 import { default as ImgMakersCardMo } from '@src/assets/images/img_main_makers_card_mo.png';
 import { default as ImgMakersCardPc } from '@src/assets/images/img_main_makers_card_pc.png';
@@ -11,15 +11,15 @@ import { default as ImgMediaCardBigPc } from '@src/assets/images/img_main_media_
 import { default as ImgMediaCardMo } from '@src/assets/images/img_main_media_card_mo.png';
 import { default as ImgMediaCardPc } from '@src/assets/images/img_main_media_card_pc.png';
 import { default as ImgMediaCardTa } from '@src/assets/images/img_main_media_card_ta.png';
-import { default as Img네트워킹행사 } from '@src/assets/images/img_networking.png';
-import { default as ImgRecentNews1 } from '@src/assets/images/img_recent_news_1.png';
-import { default as ImgRecentNews2 } from '@src/assets/images/img_recent_news_2.jpg';
+import { default as Img네트워킹행사 } from '@src/assets/images/img_networking.webp';
+import { default as ImgRecentNews1 } from '@src/assets/images/img_recent_news_1.webp';
+import { default as ImgRecentNews2 } from '@src/assets/images/img_recent_news_2.webp';
 import { default as ImgRecentNews3 } from '@src/assets/images/img_recent_news_3.jpg';
 import { default as ImgRecentNews4 } from '@src/assets/images/img_recent_news_4.webp';
-import { default as ImgRecentNews5 } from '@src/assets/images/img_recent_news_5.png';
-import { default as Img정기세미나 } from '@src/assets/images/img_regular_seminar.png';
-import { default as Img솝커톤 } from '@src/assets/images/img_soptkaton.png';
-import { default as Img스터디 } from '@src/assets/images/img_study.png';
+import { default as ImgRecentNews5 } from '@src/assets/images/img_recent_news_5.webp';
+import { default as Img정기세미나 } from '@src/assets/images/img_regular_seminar.webp';
+import { default as Img솝커톤 } from '@src/assets/images/img_soptkaton.webp';
+import { default as Img스터디 } from '@src/assets/images/img_study.webp';
 import {
   ActivityListType,
   ActivityType,
