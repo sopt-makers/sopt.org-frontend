@@ -1,11 +1,13 @@
 import PageLayout from '@src/components/common/PageLayout';
 import SEO from '@src/components/common/SEO';
 import { projectCategoryLabel } from '@src/lib/constants/project';
-import { GetProjectDetailResponse, LinkType, ProjectLinkType } from '@src/lib/types/project';
+import { LinkType, ProjectLinkType } from '@src/lib/types/project';
+import { Page404, Page500 } from '@src/views/ErrorPage';
 import ProjectImages from './ProjectImages';
 import ProjectLinks from './ProjectLinks';
 import RelatedProjects from './RelatedProjects';
 import StatusBadges from './StatusBadges';
+import useGetProjectDetail from './hooks/useGetProjectDetail';
 import * as S from './style';
 
 const MEMBER_ROLE_ORDER = [
@@ -28,8 +30,14 @@ const getRoleOrder = (role: string) => {
 const isServiceLink = ({ title }: ProjectLinkType) =>
   [LinkType.웹사이트, LinkType['앱 스토어'], LinkType['구글 플레이스토어']].includes(title);
 
-export default function ProjectDetailPage({
-  project: {
+export default function ProjectDetailPage() {
+  const { project, isError, isNotFound } = useGetProjectDetail();
+
+  if (isNotFound) return <Page404 />;
+  if (isError) return <Page500 />;
+  if (!project) return;
+
+  const {
     id,
     isFounding,
     isAvailable,
@@ -46,8 +54,7 @@ export default function ProjectDetailPage({
     detail,
     members,
     links,
-  },
-}: GetProjectDetailResponse) {
+  } = project;
   const platforms = serviceType.filter(Boolean).join(' ∙ ');
   const summaryPlatforms = serviceType
     .filter(Boolean)
