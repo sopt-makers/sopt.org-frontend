@@ -1,3 +1,6 @@
+// Cloudflare Pages 빌드 환경에서는 CF_PAGES=1이 자동으로 주입됩니다.
+const isCloudflarePages = process.env.CF_PAGES === '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -41,20 +44,11 @@ const nextConfig = {
 
     return config;
   },
-  async redirects() {
-    return [
-      {
-        source: '/review',
-        destination: '/blog',
-        permanent: false,
-      },
-      {
-        source: '/sopticle',
-        destination: '/blog',
-        permanent: false,
-      },
-    ];
-  },
 };
+
+if (isCloudflarePages) {
+  nextConfig.output = 'export';
+  nextConfig.images.unoptimized = true;
+}
 
 module.exports = nextConfig;
