@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import PageLayout from '@src/components/common/PageLayout';
 import { useIsDesktop } from '@src/hooks/useDevice';
-import { RulesHead, RulesList, UnderlinedText } from './components';
+import { RulesList, UnderlinedText } from './components';
 
 const SOPT_RULES = 'SOPT 회칙';
 
@@ -11,7 +11,6 @@ function Rules() {
   return (
     <PageLayout>
       <Root>
-        <RulesHead />
         <Content>
           <UnderlinedText fontSize={isDesktopOrTablet ? '25px' : '35px'}>
             {SOPT_RULES}
