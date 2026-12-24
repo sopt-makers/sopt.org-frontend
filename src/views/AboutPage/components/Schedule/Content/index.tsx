@@ -5,16 +5,15 @@ type ScheduleContentProps = {
   schedules: ActivityScheduleItemType[];
 };
 
+// new Date('2026-10-03')은 시간대에 따라 하루 전 날짜가 될 수 있어, 문자열에서 월과 일을 바로 읽습니다.
+const parseMonthDay = (date: string) => date.slice(5, 10).split('-').map(Number);
+
 const formatDate = (startDate: string, endDate: string | null): string => {
-  const start = new Date(startDate);
-  const startMonth = start.getMonth() + 1;
-  const startDay = start.getDate();
+  const [startMonth, startDay] = parseMonthDay(startDate);
 
   if (!endDate) return `${startMonth}월 ${startDay}일`;
 
-  const end = new Date(endDate);
-  const endMonth = end.getMonth() + 1;
-  const endDay = end.getDate();
+  const [endMonth, endDay] = parseMonthDay(endDate);
 
   if (startMonth === endMonth) return `${startMonth}월 ${startDay}~${endDay}일`;
   return `${startMonth}월 ${startDay}일 ~ ${endMonth}월 ${endDay}일`;
