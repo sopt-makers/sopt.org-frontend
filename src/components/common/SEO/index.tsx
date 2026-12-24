@@ -1,32 +1,35 @@
 import Head from 'next/head';
+import { PageSeo, SITE_URL } from '@src/lib/constants/seo';
 
-interface HeadProps {
-  projectTitle?: string;
-  projectImageURL?: string;
-}
+const OG_IMAGE_URL = `${SITE_URL}/39th_og.png`;
 
-function SEO(props: HeadProps) {
-  const { projectTitle } = props;
+// key가 같은 태그는 나중에 렌더된 것만 남으므로, _app의 기본값을 페이지에서 덮어쓸 수 있습니다.
+function SEO({ title, description, path }: PageSeo) {
+  const url = path && `${SITE_URL}${path}`;
 
   return (
     <Head>
+      <title>{title}</title>
+      <meta key="description" name="description" content={description} />
+      {url && <link key="canonical" rel="canonical" href={url} />}
+
       {/*  Twitter */}
-      <meta name="twitter:title" content="SOPT" />
-      <meta name="twitter:description" content="대학생 연합 IT 벤처 창업 동아리" />
-      <meta property="twitter:card" content="website" />
-      <meta property="twitter:site" content="https://sopt.org/" />
-      <meta name="twitter:image" content="/39th_og.png" />
-      <meta property="twitter:image:alt" content="SOPT 공식 홈페이지 이미지" />
+      <meta key="twitter:title" name="twitter:title" content={title} />
+      <meta key="twitter:description" name="twitter:description" content={description} />
+      <meta key="twitter:card" property="twitter:card" content="website" />
+      <meta key="twitter:site" property="twitter:site" content="https://sopt.org/" />
+      <meta key="twitter:image" name="twitter:image" content={OG_IMAGE_URL} />
+      <meta key="twitter:image:alt" name="twitter:image:alt" content="SOPT 공식 홈페이지 이미지" />
 
       {/*  Open Graph */}
-      <meta property="og:type" content="website" />
-      <meta property="og:locale" content="ko_KR" />
-      <meta property="og:url" content="https://sopt.org/" />
-      <meta property="og:title" content={projectTitle ? `SOPT 프로젝트 ${projectTitle}` : 'SOPT'} />
-      <meta property="og:site_name" content="SOPT 공식 홈페이지" />
-      <meta property="og:description" content={'대학생 연합 IT 벤처 창업 동아리'} />
-      <meta property="og:image" content="/39th_og.png" />
-      <meta property="og:image:alt" content="SOPT 공식 홈페이지 이미지" />
+      <meta key="og:type" property="og:type" content="website" />
+      <meta key="og:locale" property="og:locale" content="ko_KR" />
+      <meta key="og:url" property="og:url" content={url ?? SITE_URL} />
+      <meta key="og:title" property="og:title" content={title} />
+      <meta key="og:site_name" property="og:site_name" content="SOPT 공식 홈페이지" />
+      <meta key="og:description" property="og:description" content={description} />
+      <meta key="og:image" property="og:image" content={OG_IMAGE_URL} />
+      <meta key="og:image:alt" property="og:image:alt" content="SOPT 공식 홈페이지 이미지" />
     </Head>
   );
 }
