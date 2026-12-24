@@ -23,9 +23,9 @@ export interface LatestNewsType {
 // 어드민 API가 그대로 내려주는 모드별 컬러. 어느 모드를 쓸지는 BRAND_COLOR_MODE로 고정
 export interface RawBrandingColorType {
   darkModeKeyColor: string;
-  darkModeTextColor: 'dark' | 'white';
+  darkModeTextColor: 'black' | 'white';
   lightModeKeyColor: string;
-  lightModeTextColor: 'dark' | 'white';
+  lightModeTextColor: 'black' | 'white';
 }
 
 // resolveBrandingColor로 모드를 골라낸 뒤 컴포넌트들이 실제로 쓰는 형태
