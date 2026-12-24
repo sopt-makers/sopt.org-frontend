@@ -24,9 +24,11 @@ const AboutPage = () => {
   const { data: adminData } = useQuery<GetAboutpageResponse>({
     queryKey: ['homepage', 'about'],
     queryFn: remoteAdminAPI.getAboutpage,
+    // HTML에는 빌드 시점 데이터가 들어 있어, 접속할 때 항상 최신 내용을 다시 받아옵니다.
+    refetchOnMount: 'always',
   });
 
-  if (!adminData) return;
+  if (!adminData) return null;
 
   return (
     <PageLayout>
