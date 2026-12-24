@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useQuery } from '@tanstack/react-query';
 import { Suspense, createContext } from 'react';
 import PageLayout from '@src/components/common/PageLayout';
+import useMounted from '@src/hooks/useMounted';
 import useRecruitmentSchedule from '@src/hooks/useRecruitmentSchedule';
 import { remoteAdminAPI } from '@src/lib/api/remote/admin';
 import { GetRecruitpageResponse } from '@src/lib/types/admin';
@@ -25,14 +26,19 @@ function Recruit() {
   const { data: adminData } = useQuery<GetRecruitpageResponse>({
     queryKey: ['homepage/recruit'],
     queryFn: remoteAdminAPI.getRecruitpage,
+    // HTML에는 빌드 시점 데이터가 들어 있어, 접속할 때 항상 최신 내용을 다시 받아옵니다.
+    refetchOnMount: 'always',
   });
+
+  // 모집 상태와 일정은 보는 시각과 시간대에 따라 달라져, HTML에 넣지 않고 브라우저에서 그립니다.
+  const isMounted = useMounted();
 
   const { activeRecruitment, ybRecruitment, now } = useRecruitmentSchedule(
     adminData?.recruitSchedule,
   );
   const selectedSchedule = activeRecruitment ?? ybRecruitment;
 
-  if (!adminData) return;
+  if (!adminData) return null;
   const notificationRecruitment = getNotificationRecruitment(
     adminData.generation,
     now,
@@ -42,7 +48,9 @@ function Recruit() {
     <PageLayout showScrollTopButton>
       <BrandingColorContext.Provider value={adminData.brandingColor}>
         <Root>
-          {activeRecruitment ? (
+          {!isMounted ? (
+            <HeroPlaceholder />
+          ) : activeRecruitment ? (
             <ApplySection
               headerImg={adminData.recruitHeaderImage}
               generation={adminData.generation}
@@ -53,7 +61,7 @@ function Recruit() {
           <ContentWrapper>
             <RecruiteeInfo />
             <ChapterInfo info={adminData.recruitPartCurriculum} generation={adminData.generation} />
-            {selectedSchedule && <Schedule info={selectedSchedule} />}
+            {isMounted && selectedSchedule && <Schedule info={selectedSchedule} />}
             <Suspense>
               <FaqInfo info={adminData.recruitQuestion} />
             </Suspense>
@@ -74,6 +82,16 @@ const Root = styled.div`
   margin: 0 auto;
 
   background-color: #101111;
+`;
+
+// 모집 상태가 정해지기 전에 아래 내용이 밀리지 않도록 NotificationSection과 같은 높이를 둡니다.
+const HeroPlaceholder = styled.div`
+  height: 700px;
+
+  /* 태블릿, 모바일 뷰 */
+  @media (max-width: 81.1875rem) {
+    height: 440px;
+  }
 `;
 
 const ContentWrapper = styled.div`
