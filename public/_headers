@@ -1,0 +1,12 @@
+# 개발 서버와 미리보기 주소가 검색 결과에 나오지 않게 합니다. 운영 주소(www.sopt.org)에는 적용되지 않습니다.
+https://www.dev.sopt.org/*
+  X-Robots-Tag: noindex
+
+https://dev.sopt.org/*
+  X-Robots-Tag: noindex
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

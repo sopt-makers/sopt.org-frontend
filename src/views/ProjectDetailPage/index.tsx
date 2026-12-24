@@ -1,6 +1,7 @@
 import PageLayout from '@src/components/common/PageLayout';
 import SEO from '@src/components/common/SEO';
 import { projectCategoryLabel } from '@src/lib/constants/project';
+import { PATHS } from '@src/lib/constants/routes';
 import { LinkType, ProjectLinkType } from '@src/lib/types/project';
 import { Page404, Page500 } from '@src/views/ErrorPage';
 import ProjectImages from './ProjectImages';
@@ -75,7 +76,11 @@ export default function ProjectDetailPage() {
 
   return (
     <PageLayout>
-      <SEO projectTitle={name} projectImageURL={image} />
+      <SEO
+        title={`${name} | SOPT 프로젝트`}
+        description={summary}
+        path={`${PATHS.PROJECT}/${id}`}
+      />
       <S.Root>
         <S.Content>
           <S.Hero>

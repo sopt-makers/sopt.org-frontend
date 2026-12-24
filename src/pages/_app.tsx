@@ -16,6 +16,7 @@ import GoogleTagManagerScript from '@src/components/googleTagManager/Script';
 import * as gtm from '@src/components/googleTagManager/gtm';
 import KakaoScript from '@src/components/kakao/Script';
 import { AMPLITUDE_API_KEY } from '@src/lib/constants/client';
+import { getPageSeo } from '@src/lib/constants/seo';
 import { global } from '@src/lib/styles/global';
 import { pageViewTrackingEnrichment } from '@src/lib/utils/pageViewTrackingEnrichment';
 
@@ -71,12 +72,6 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>SOPT</title>
-        <meta
-          name="description"
-          content="SOPT는 IT와 벤처 창업에 뜻이 있는 대학생들이 모인 국내 최대 규모의 대학생 연합 IT 벤처 창업 동아리입니다."
-        />
-        <meta name="title" content="SOPT" />
         <meta name="keyword" content="IT, 창업, 개발, 대학생, 동아리" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
 
@@ -108,7 +103,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         />
         <meta content="yes" name="apple-mobile-web-app-capable" />
       </Head>
-      <SEO />
+      <SEO {...getPageSeo(router.pathname)} />
       <GoogleTagManagerScript />
       <KakaoScript />
       <Global styles={global} />
